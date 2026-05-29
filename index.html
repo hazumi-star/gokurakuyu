@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="温泉施設です。最高級の癒やしを">
+<title>濃厚！極楽湯</title>
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap" rel="stylesheet"></link>
+
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin&display=swap" rel="stylesheet">
+
+
+<style>
+
+html {
+ scroll-behavior: smooth;
+}
+
+.light {
+ background: #afeeee;
+ color: #5f9ea0;
+}
+
+button {
+  border-width: 30px 40px;
+  border-style: outset; 
+  box-shadow: 0 0 10px black;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+button {
+ width: 12%;
+ font-size: 25px;
+  background: #b0c4de;
+ text-align: center;
+ border: none;
+ gap: 10px;
+}
+
+body {
+ background: #b0c4de;
+}
+
+h1 {
+ text-align: center;
+ font-size: 60px;
+}
+
+h2.tel {
+ color:gray;
+}
+
+h3 {
+ text-align: center;
+ font-size:10px;
+}
+
+h5 {
+ text-align: center;
+ font-size: 40px;
+ font-family: "Yuji Syuku", serif;
+ cursor: pointer;
+}
+
+h6 {
+ text-align: center;
+ font-size: 40px;
+ font-family: "Yuji Syuku", serif;
+}
+
+.maptitle {
+ text-align: center;
+ font-size: 40px;
+ display: flex;
+ align-items: center;
+}
+
+.maptitle:before,
+.maptitle:after {
+ content:"";
+ height: 7px;
+ flex-grow: 1;
+ background-color: #666;
+}
+
+.maptitle:before {
+ margin-right: 1rem;
+ 
+}
+
+.maptitle:after {
+ margin-left: 1rem;
+}
+
+.maptitleend {
+ text-align: center;
+ font-size: 40px;
+ display: flex;
+ align-items: center;
+}
+
+.maptitleend:before,
+.maptitleend:after {
+ content:"";
+ height: 7px;
+ flex-grow: 1;
+ background-color: #666;
+}
+
+.maptitleend:before {
+ margin-right: 0rem;
+ 
+}
+
+.maptitleend:after {
+ margin-left: 0rem;
+}
+
+
+.news {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+  justify-content: center;
+ text-align: center;
+ font-family: "Shippori Mincho", serif;
+ gap: 20px;
+}
+
+.news img {
+ width: 350px;
+ height: 250px;
+ box-shadow: 0 0 10px black;
+ align-items: center;
+}
+
+.yado img {
+ width: 400px;
+ height: 300px;
+ float: right;
+ margin-top: -150px; 
+ box-shadow: 0 0 10px black;
+}
+
+
+p.sita {
+ text-align: center;
+ font-size:15px;
+}
+
+p.sita2 {
+ text-align: left;
+ font-size:15px;
+}
+
+.rotenbox {
+ position: relative;
+ display: inline-block;
+}
+
+.rotenbox img {
+ width: 500px;
+ height: 300px;
+ object-fit: cover;
+ box-shadow: 0 0 10px black;
+}
+
+
+
+p.sita3 {
+ position: absolute;
+ bottom: 10px;
+ left: 50%;
+ transform: translateX(-50%);
+ color: white;
+ font-size: 15px;
+ margin: 0;
+}
+
+p.sita4 {
+ text-align: left;
+ font-size:20px;
+ font-family: "Kaisei Tokumin", serif;
+}
+
+
+p.sita5 {
+  margin-bottom: 2px;
+  margin-top: 2px;
+  font-size: 15px;
+}
+
+
+
+p.onsenannnai {
+ text-align: center;
+ font-size: 50px;
+
+}
+
+p.namae {
+ font-size: 30px;
+ color: blue;
+ text-align: left;
+ font-family: "Yuji Syuku", serif;
+ cursor: pointer;
+}
+
+nav {
+ display: flex;
+ justify-content: flex-end;
+ text-align: right;
+}
+
+ul.ul1 {
+ display: flex;
+  list-style: none;
+ gap: 40px;
+}
+
+
+.responsive {
+width: 100%;
+height: auto;
+}
+
+
+.map-container {
+ text-align: left;
+}
+
+.map-container iframe {
+    display: inline-block;
+   
+}
+
+.box-oya {
+  display: flex;
+  gap: 50px;
+  justify-content: center;
+}
+
+p.niyu {
+font-size: 30px;
+font-family: "Kaisei Tokumin", serif;
+}
+
+.boxryoukin {
+  width: 400px;
+ text-align: center;
+ background: #b0c4de;
+ padding: 10px;
+ border-radius: 10px;
+ box-shadow: 0 0 10px black;
+ resize: none;
+}
+
+.Ryoukin {
+ border-width: 5px 5px;
+ border-style: outset; 
+ margin: 0 auto; 
+  border-collapse: collapse;
+ cursor: help;
+}
+
+.Ryoukin th,
+.Ryoukin td {
+  border: 2px solid #000;
+  padding: 10px;
+  text-align: center;
+ white-space: progress;
+}
+
+.boxAnnai {
+  width: 400px;
+ text-align: center;
+ background: #b0c4de;
+ padding: 10px;
+ border-radius: 10px;
+ box-shadow: 0 0 10px black;
+ resize: none;
+ cursor: help;
+}
+
+ 
+p.zikan {
+ text-align: left;
+ margin-left: 30px;
+ color: #000080;
+  font-weight: bold;
+}
+
+p.zikoku {
+ text-align: left;
+ margin-left: 40px;
+}
+
+p.yasumi{
+ font-size: 12px;
+ text-align: left;
+ margin-left: 40px;
+ }
+
+
+.slider{
+  width: 600px;
+  overflow: hidden;
+  margin: auto;
+  position: relative;
+}
+
+.syokudous{
+  display: flex;
+  transition: 0.5s;
+
+}
+
+.syokudous img{
+  width: 600px;
+  height: 350px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 5px 3px 20px black;
+}
+
+p.namaemenu {
+ text-align: left;
+  color: #000080;
+ font-size: 30px;
+ font-weight: bold;
+}
+
+.tenso img {
+ width: 400px;
+ height: 280px;
+ box-shadow: 0 0 10px black;
+ align-items: center;
+}
+
+.tenso {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+  justify-content: center;
+ text-align: center;
+ font-size: 30px;
+ font-family: "Shippori Mincho", serif;
+ gap: 20px;
+}
+
+.eigyozikan {
+ border-width: 5px 5px;
+ border-style: outset; 
+ margin: 0 auto; 
+  border-collapse: collapse;
+ cursor: help;
+}
+
+.eigyozikan th,
+.eigyozikan td {
+  border: 2px solid #000;
+  padding: 10px;
+  text-align: center;
+ white-space: progress;
+}
+
+.kaiseki {
+  border-width: 5px 5px;
+ border-style: outset; 
+ margin: 0 auto; 
+  border-collapse: collapse;
+ cursor: help;
+ width: 750px;
+}
+
+.kaiseki th,
+.kaiseki td,
+.bentou th,
+.bentou td {
+  border: 2px solid #000;
+  padding: 10px;
+  text-align: center;
+ white-space: progress;
+}
+
+.bentou {
+ border-width: 5px 5px;
+ border-style: outset; 
+ margin: 0 auto 40px auto; 
+  border-collapse: collapse;
+ cursor: help;
+ width: 100%;
+}
+
+p.sake {
+ padding-left: 60px;
+ margin-top: -20px;
+ text-align: left;
+ font-size:15px;
+}
+
+.itibansita {
+ clear: both;
+}
+
+</style>
+</head>
+<body>
+<header>
+<!--上中央-->
+<h1>超極楽湯</h1>
+<!--左上-->
+<h2 class="tel">TEL 090-1919-4545</h2>
+
+<!--ナビゲーション
+ 右上-->
+<nav>
+<ul class="ul1" id="home">
+<li><a href="#home">ホーム</a></li>
+<li><a href="#osira">お知らせ</a></li>
+<li><a href="#sisean">施設案内</a></li>
+<li><a href="#rice">お食事</a></li>
+<li><a href="#gmap">地図</a></li>
+<li><a href="#kane">料金</a></li>
+</ul>
+</nav>
+</header>
+
+<!--画像-->
+<img src="温泉.png" class="responsive">
+</div>
+
+<!--ボタン-->
+<div class="buttons">
+<button oncilcik="home()">ホーム</button>
+<button oncilcik="sirase()">お知らせ</button>
+<button oncilcik="annai()">施設案内</button>
+<button oncilcik="eat()">お食事</button>
+<button oncilcik="map()">地図</button>
+<button oncilcik="manney()">料金</button>
+</div>
+
+<!--
+<h4>ホーム</h4>
+-->
+
+<!--お知らせ-->
+<div class="osiraseclass" id="osira">
+<h5>お知らせ</h5>
+
+<div class="news">
+
+
+<div>
+ <img src="kuro.png">
+ <p>2026.5.15</p>
+ <p>露天風呂リニューアル！</p>
+ </div>
+
+<div>
+<img src="tuyu.png">
+ <p>2026.6.15 </p> 
+ <p>梅雨限定スイーツ！雨の中の君へ！</p>
+</div>
+
+<div>
+ <img src="natus.png">
+ <p>2026.7.7 </p>
+<p>七夕スイーツ！天の川を見よう！</p>
+  </div>
+
+<div>
+<img src="natu.png">
+ <p>2026.7.15</p>
+ <p>夏限定メニュー！灼熱の中の涼しさを！</p>
+    </div>
+
+  </div>
+</div>
+
+
+<!--施設案内-->
+<div class="sisetuannai" id="sisean">
+ <h5>施設案内</h5>
+<p class="sita">地下5000mより毎分1200リットルも湧き出す豊富な湯量で、
+<br>厳選かけ流し風呂、松風呂をはじめとした<br>15の風呂がございます</p>
+
+<p class="onsenannnai">温泉施設のご案内</p>
+<p class="sita">五本の大河が寄り添うまちに沸く天然温泉黄金色に輝く温泉は、鉄分と塩分を多く含んだ良質な天然温泉<br>地下5000ｍより毎分1200リットルも湧き出す豊富な湯量で、源泉掛け流し風呂、松風呂をはじめとした15のお風呂がございます。</p>
+<br>
+<p class="namae">
+極楽湯 露天風呂
+</p><p class="sita2">露天風呂には、源泉掛け流しの風呂、夜景風呂、県内でも珍しい風呂などもあります。</p>
+
+<div class="rotenbox">
+<img src="rotenhuro.png">
+<p class="sita3">露天風呂</p>
+</div>
+
+<div class="rotenbox">
+<img src="ao.png">
+<p class="sita3">夜景風呂</p>
+</div>
+<br>
+
+<p class="namae">
+極楽湯 内風呂
+</p><p class="sita2">
+松風呂や電気風呂は、贅沢な源泉掛け流し。<br>
+他にも、氷風呂・ジャグジー湯・バイプラ風呂などがあります。</p>
+
+<div class="rotenbox">
+<img src="naka.png">
+<p class="sita3">大浴場</p>
+</div>
+
+<div class="rotenbox">
+<img src="situnai.png">
+<p class="sita3">源泉掛け流し</p>
+</div>
+
+<p class="namae">
+極楽の湯　黄金の湯
+</p><p class="sita2">
+こちらの湯はこの世の温泉とは思えない安らぎを与えてくれます。<br>
+効果:肩こり、頭痛、骨折、血流促進、腰痛、眼精疲労、吐き気、疫病、リンパ、難聴、盲目、ADHD，ASDなど様々なものに効果が期待できます<br>
+※効果には個人差があります</p>
+<img src="ougon.png" class="responsive">
+
+
+<p class="namae">
+極楽の湯　ふくしの湯
+</p><p class="sita2">
+介護が必要な方など大浴場がご利用いただけない方専用の風呂です。こちらはご予約必須です。</p>
+<img src="hukusi.png" class="responsive">
+
+</div>
+
+
+
+<div id="gmap">
+ <h6>地図</h6>
+<div> <p class="maptitle">交通のご案内</p>
+
+<div class="map-container">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3247.9722886355676!2d137.50155700864107!3d35.50496343952727!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x601cb44cabb61133%3A0xf7171f4437776c09!2s4-43%20Nakagawach%C5%8D%2C%20Nakatsugawa%2C%20Gifu%20508-0021!5e0!3m2!1sen!2sjp!4v1778748427432!5m2!1sen!2sjp" 
+width="100%" 
+height="250" 
+style=border:0; 
+allowfullscreen="" 
+loading="lazy" 
+referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+
+<p class="sita4">お車をご利用の場合</p>
+ <p class="sita5">・東海環状自動車道養老ICより1時間20分</p>
+ <p class="sita5">・東名阪自動車道弥富ICより1時間10分</p>
+ <p class="sita5">・東名阪自動車道桑名東ICより1時間20分</p>
+<br>
+<div class="yado">
+ <img src="yadoiriguchi.png">
+</div>
+<p class="sita4">公共交通機関をご利用の場合</p>
+ <p class="sita5">・養老鉄道石津駅極楽バスより20分</p>
+ <p class="sita5">・新幹線岐阜中津川駅よりタクシー又は　極楽レンタカーで約15分</p>
+ <p class="sita5">・名鉄津島線佐屋駅よりタクシー又は　超極楽レンタカーで約10分</p>
+ </div>
+   </div><p class="maptitleend"></p>
+     </div>
+
+
+<div class="ryokin" id="kane">
+ <h5>料金とご利用のご案内</h5>
+
+<div class="box-oya">
+<div class="boxryoukin"><p class="niyu">♨入浴料</p>
+
+ <table class="Ryoukin">
+    <tr>
+      <th>/</th>
+      <th>大人</th>
+      <th>子供</th>
+      <th>子連れ</th>
+      <th>人外</th>
+    </tr>
+
+    <tr>
+      <td>黄金の湯</td>
+      <td>1200円</td>
+      <td>320円</td>
+      <td>1350円</td>
+　　　　<td>12550円</td>
+    </tr>
+
+    <tr>
+      <td>極楽湯</td>
+      <td>220円</td>
+      <td>100円</td>
+      <td>420円</td>
+      <td>2300円</td>
+    </tr>
+  </table>
+
+</div>
+
+<div class="boxAnnai"><p class="niyu">ご利用のご案内</p>
+
+<table class="higaeri">
+ <p class="zikan">日帰り入浴</p>
+ <p class="zikoku">9:00~23:00</p>
+
+ <p class="zikan">休館日</p>
+ <p class="zikoku">毎月10, 15, 20日</p>
+ <p class="yasumi">※但し、祝祭日または土日の場合はその翌平日</p>
+
+</table>
+
+</div>
+  </div>
+    </div>
+
+
+<div class="syokuzi" id="rice">
+ <h5>お食事のご案内</h5>
+
+</p><p class="sita2">
+四季折々の食材を生かした料理<br>
+落ち着いた雰囲気の和風ダイニングまたは和室でお召し上がりください。<br>
+</p>
+
+<div class="slider">
+
+ <div class="syokudous">
+<img src="syokudou1.png">
+<img src="syokudou2.png">
+<img src="syokudou3.png">
+
+</div>
+
+ <button class="prev">←</button>
+ <button class="next">→</button>
+
+</div>
+
+
+<div>
+ <p class="namaemenu">レストラン極楽</p>
+
+<div class="tenso">
+
+<div>
+ <img src="tenpura.png">
+ <p>天ぷら</p>
+ </div>
+
+<div>
+ <img src="soba.png">
+ <p>そば</p>
+ </div>
+
+</div>
+ </div>
+
+<div>
+<p class="namaemenu">レストラン極楽(宴会場)営業時間</p>
+
+<div>
+ <table class="eigyozikan">
+    <tr>
+      <th>/</th>
+      <th>開店</th>
+      <th>L.O/閉店</th>
+    </tr>
+
+    <tr>
+      <td>朝</td>
+      <td>7時00分</td>
+      <td>10時30分</td>
+    </tr>
+
+    <tr>
+      <td>昼</td>
+      <td>11時00分</td>
+      <td>14時30分</td>
+    </tr>
+    
+    <tr>
+    <td>夜</td>
+    <td>18時00分</td>
+    <td>24時00分</td>
+    </tr>
+  </table>
+
+</div>
+
+<div>
+<p class="namaemenu">宴会 会席料理プラン</p>
+
+<div>
+ <table class="kaiseki">
+    <tr>
+      <th>極楽会席</th>
+      <th>3,340円</th>
+    </tr>
+
+    <tr>
+      <td>超極楽会席</td>
+      <td>4,545円</td>
+    </tr>
+
+    <tr>
+      <td>超濃厚極楽会席</td>
+      <td>33,340円</td>
+    </tr>
+   <tr>
+   <td>スペシャルメニュー</td>
+   <td>??,???円</td>
+   </tr>
+  </table>
+<p>メニューについてはお問い合わせください</p>
+</div>
+
+<div class="tenso">
+<div>
+ <img src="kaiseki.png">
+ <p>極楽会席</p>
+ </div>
+
+<div>
+ <img src="kaisekiA.png">
+ <p>超極楽会席</p>
+ </div>
+
+<div>
+ <img src="kaisekiB.png">
+ <p>超濃厚極楽会席</p>
+ </div>
+
+<div>
+<img src="kaisekiC.png">
+<p>スペシャルメニュー</p>
+</div>
+
+</div>
+
+<div>
+<p class="namaemenu">極楽お弁当プラン</p>
+<div>
+<table class="bentou">
+    <tr>
+      <th>3,345円</th>
+    </tr>
+</table>
+
+<div class="tenso">
+
+<div>
+ <img src="bentou.png">
+ <p>極楽弁当</p>
+    </div>
+  </div>
+
+</div>
+
+</div>
+
+<div>
+<p class="namaemenu">飲み放題プラン　150分</p>
+
+<table class="bentou">
+    <tr>
+      <th>お一人様  1,500円</th>
+    </tr>
+</table>
+
+<div class="tenso">
+
+<div>
+ <img src="sake.png">
+ <p>永遠酒  : 老化を抑制するお酒</p>
+    </div>
+  </div>
+<p class="sake">
+仕入れ状況により内容変更となる場合があります。
+</p>
+
+<div>
+ <table class="kaiseki">
+    <tr>
+      <th>日本酒(一合)</th>
+      <th>330円</th>
+    </tr>
+
+    <tr>
+      <td>酎ハイ(300ml)</td>
+      <td>334円</td>
+    </tr>
+
+    <tr>
+      <td>ビール(大)</td>
+      <td>450円</td>
+    </tr>
+   <tr>
+   <td>永遠酒(一合)</td>
+   <td>1,200円</td>
+   </tr>
+  </table>
+  </div>
+</div>
+
+<div>
+<p class="namaemenu">宴会時送迎のご案内</p>
+
+<li>・お一人様2,500円以上の料理を注文の場合に限ります。</li>
+<li>・片道90分圏内で10名以上の場合送迎が可能です。</li>
+<li>・予約受付後10名を下回った場合は送迎はいたしません。十分ご注意下さい。</li>
+<li>・送迎手配は3日前までにご予約下さい。</li>
+<li>・当日の送迎も可能ですが、高く付きます。</li>
+
+</div>
+
+</div>
+
+<br>
+<br>
+<br>
+<br>
+<br>
+
+
+
+
+
+<!--一番下-->
+<div class="itibansita">
+<h3>株式会社超濃厚超極楽湯</h3>
+<br>
+<p class="sita">
+岐阜県中津川市中川町3-17-5
+<br>
+全ての人に癒やしを与える温泉を目指しています<br>
+<a href="https://hayabusa.open2ch.net/livejupiter/">詳しく</a>
+</p>
+
+</div>
+<button  onclick="DarkMode()">背景変更</button>
+<script>
+
+ function DarkMode(){
+//つけたり消したりする
+ document.body.classList.toggle("light");
+}
+
+
+const slides = document.querySelector(".syokudous");
+
+let index = 0;
+
+document.querySelector(".next").onclick = () => {
+  index++;
+
+  if(index > 2){
+    index = 0;
+  }
+
+  slides.style.transform =
+    `translateX(-${index * 600}px)`;
+};
+
+document.querySelector(".prev").onclick = () => {
+  index--;
+
+  if(index < 0){
+    index = 2;
+  }
+
+  slides.style.transform =
+    `translateX(-${index * 600}px)`;
+};
+
+</script>
+
+</body>
+</html>
